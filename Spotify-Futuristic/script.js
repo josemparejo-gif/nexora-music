@@ -49,3 +49,26 @@ for(const k of ['accent','theme']){const el=$(k);el.value=load('future-'+k,k==='
 const socialSongs=[['Camarón de la Isla','Como el agua'],['Quevedo','Columbia'],['Bad Bunny','Tití me preguntó'],['Maka','El aire']];document.querySelectorAll('.social-card').forEach((card,i)=>{const [artist,title]=socialSongs[i];card.querySelector('.social-song b').textContent=title;card.querySelector('.social-song div small:last-child').textContent=artist;card.querySelector('button').onclick=()=>{searchKind='song';$('search').value=artist+' '+title;search()};const profile=document.createElement('button');profile.textContent='Ver perfil';profile.onclick=()=>{card.querySelector('.social-top small').textContent='Perfil de demostración · Le gusta '+artist;profile.textContent='Ver gustos musicales';profile.onclick=()=>{searchKind='song';$('search').value=artist;search()}};card.append(profile)});document.querySelectorAll('.friend-row').forEach((r,i)=>{const [artist,title]=socialSongs[i];r.querySelector('.friend-info small').textContent=title+' · '+artist;r.querySelector('button').onclick=()=>{searchKind='song';$('search').value=artist+' '+title;search()}});
 
 ;['miniCover','miniTitle','miniArtist'].forEach(id=>{const el=$(id);if(el)el.addEventListener('click',()=>{if(matchMedia('(max-width:800px)').matches)$('expand').click()})});
+
+ // Carátulas específicas de las canciones de los perfiles de demostración.
+function friendCatalog(artist,title){
+ const q=artist+' '+title;
+ const url='https://itunes.apple.com/search?'+new URLSearchParams({term:q,country:'ES',media:'music',entity:'song',limit:'15'});
+ return new Promise((resolve,reject)=>{
+ const cb='nexoraFriend_'+Math.random().toString(36).slice(2),tag=document.createElement('script');
+ let timer;function done(){clearTimeout(timer);tag.remove();window[cb]=()=>{};setTimeout(()=>delete window[cb],60000)}
+ window[cb]=d=>{done();resolve(d.results||[])};tag.onerror=()=>{done();reject(Error('catalog'))};timer=setTimeout(()=>{done();reject(Error('timeout'))},12000);tag.src=url+'&callback='+cb;document.head.append(tag);
+ }).then(items=>{
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const hit=items.find(x=>norm(x.trackName)===norm(title)&&(norm(x.artistName).includes(norm(artist))||norm(artist).includes(norm(x.artistName))));
+ return hit?normalize(hit):null;
+ });
+}
+socialSongs.forEach(([artist,title],i)=>{
+ const row=document.querySelectorAll('.friend-row')[i],card=document.querySelectorAll('.social-card')[i];
+ friendCatalog(artist,title).then(song=>{
+ if(!song)return;
+ if(row)setCover(row.querySelector('.friend-listen img'),song,160);
+ if(card)setCover(card.querySelector('.social-song img'),song,300);
+ }).catch(()=>{});
+});
