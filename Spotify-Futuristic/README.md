@@ -1,3 +1,14 @@
-# Spotify Futuristic 4.0
-Abre index.html tras extraer el ZIP. Internet necesario para catálogo y fragmentos de iTunes. Amigos simulados; no hay cuentas ni reproducción completa. Favoritos, listas y ajustes se guardan localmente.
-La memoria comparativa está en Memoria.pdf. Las capturas se realizaron sin acceso al catálogo externo, por lo que muestran portadas provisionales.
+# NEXORA MUSIC
+
+Proyecto independiente de interfaz musical responsive desarrollado por José Manuel Parejo Reyes (DAW).
+
+## Funcionalidades
+- Búsqueda de música mediante catálogos externos (iTunes y Deezer).
+- Fragmentos promocionales, favoritos, playlists y personalización local.
+- Actividad de amigos simulada; no existen cuentas ni conexión social real.
+
+## Ejecución
+Abre index.html con un servidor local (por ejemplo Live Server). Se necesita Internet para el catálogo.
+
+## Créditos
+Proyecto educativo independiente, no afiliado a Spotify, Apple ni Deezer. Las carátulas y fragmentos pertenecen a sus respectivos titulares y están sujetos a las condiciones de sus proveedores. No ofrece canciones completas. La memoria original corresponde a la etapa académica del proyecto.
